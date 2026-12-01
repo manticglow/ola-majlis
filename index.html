@@ -65,6 +65,35 @@
   .lb img{max-height:88vh;width:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   .lb button{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.12);color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
 
+
+  /* welcome */
+  .welcome{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(120% 90% at 50% 40%,#45355E 0%,#2B2140 60%,#1E162C 100%);transition:opacity .7s ease,visibility .7s}
+  .welcome.hide{opacity:0;visibility:hidden}
+  .w-box{text-align:center;color:#fff;max-width:560px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .w-box img{height:64px;margin:0 auto 26px;opacity:.95}
+  .w-line{width:70px;height:1px;background:var(--gold);margin:0 auto 22px}
+  .w-hi{font-size:clamp(30px,6vw,46px);font-weight:700;line-height:1.4}
+  .w-hi span{color:var(--gold-2)}
+  .w-sub{margin-top:14px;font-size:clamp(16px,3.6vw,20px);color:#e6dff0;line-height:1.9}
+  .w-btn{margin-top:30px;background:var(--gold);color:var(--plum-2);border:0;font-family:inherit;font-weight:700;font-size:15px;padding:13px 34px;border-radius:40px;cursor:pointer;transition:.25s}
+  .w-btn:hover{background:var(--gold-2);transform:translateY(-1px)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+  /* save guide */
+  .guide{max-width:1180px;margin:0 auto;padding:0 28px 10px}
+  .guide-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px;box-shadow:0 12px 36px rgba(42,36,48,.06)}
+  .guide-card h3{color:var(--plum);font-size:19px;text-align:center;margin-bottom:6px}
+  .guide-card .hint{color:var(--muted);font-size:13px;text-align:center;margin-bottom:22px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{text-align:center;padding:18px 10px;border-radius:16px;background:var(--ivory);position:relative}
+  .step .ico{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;background:var(--plum);color:#fff}
+  .step .ico svg{width:28px;height:28px}
+  .step .num{position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;color:var(--plum);font-size:15px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:13px;line-height:1.7}
+  @media (max-width:640px){.steps{grid-template-columns:1fr}}
+
   footer{background:var(--plum-2);color:#cfc6da;text-align:center;padding:38px 20px;font-size:13px}
   footer img{height:40px;margin:0 auto 12px}
   footer .gold{color:var(--gold-2);font-family:'Cormorant Garamond',serif;letter-spacing:2px;font-size:15px}
@@ -83,6 +112,16 @@
 </style>
 </head>
 <body>
+
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="ترحيب">
+  <div class="w-box">
+    <img src="assets/logo.webp" alt="عُلا">
+    <div class="w-line"></div>
+    <div class="w-hi">مرحباً <span>أم بدر</span></div>
+    <p class="w-sub">طوّلنا عليكِ… عشان نطلّع لك شي فنّان ✨</p>
+    <button class="w-btn" id="wGo" type="button">استعرضي الصور</button>
+  </div>
+</div>
 
 <header class="top">
   <div class="top-inner">
@@ -110,6 +149,25 @@
   </div>
 </section>
 
+
+<section class="guide reveal" id="save">
+  <div class="guide-card">
+    <h3>كيف تحفظين الصور في الاستوديو؟</h3>
+    <p class="hint">من الجوال بثلاث خطوات</p>
+    <div class="steps">
+      <div class="step"><span class="num">١</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.5L4 15.4a1.5 1.5 0 0 1 2.4-1.8L9 16"/></svg></div>
+        <b>اضغطي «حفظ في الاستوديو»</b><p>الزر اللي تحت كل صورة</p></div>
+      <div class="step"><span class="num">٢</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 12H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg></div>
+        <b>اختاري «حفظ الصورة»</b><p>من القائمة اللي تطلع لك</p></div>
+      <div class="step"><span class="num">٣</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+        <b>تلقينها في الاستوديو</b><p>بدقة كاملة 3000 × 2000</p></div>
+    </div>
+  </div>
+</section>
+
 <main class="gallery" id="gallery">
 
   <article class="card reveal">
@@ -123,10 +181,10 @@
         <p>الجلسة الرئيسية مع الثريا الكريستالية والجدارية</p>
       </div>
       <div class="btns">
-        <a class="btn btn-solid" href="images/majlis-interior.jpg" download="Ola-Majlis-Interior.jpg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
-          تحميل بدقة كاملة
-        </a>
+        <button class="btn btn-solid save" type="button" data-file="images/majlis-interior.jpg" data-name="Ola-Majlis-Interior.jpg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          حفظ في الاستوديو
+        </button>
       </div>
     </div>
   </article>
@@ -142,10 +200,10 @@
         <p>المدخل بإطار من الرخام الترافرتين الفضي</p>
       </div>
       <div class="btns">
-        <a class="btn btn-solid" href="images/majlis-entrance.jpg" download="Ola-Majlis-Entrance.jpg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg>
-          تحميل بدقة كاملة
-        </a>
+        <button class="btn btn-solid save" type="button" data-file="images/majlis-entrance.jpg" data-name="Ola-Majlis-Entrance.jpg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          حفظ في الاستوديو
+        </button>
       </div>
     </div>
   </article>
@@ -165,6 +223,31 @@
 </div>
 
 <script>
+  // welcome
+  const w = document.getElementById('welcome');
+  document.body.style.overflow = 'hidden';
+  const hideW = () => { w.classList.add('hide'); document.body.style.overflow = ''; };
+  document.getElementById('wGo').addEventListener('click', hideW);
+  w.addEventListener('click', e => { if (e.target === w) hideW(); });
+
+  // save to photos: share sheet on phones (shows "Save Image"), normal download elsewhere
+  document.querySelectorAll('.save').forEach(b => b.addEventListener('click', async () => {
+    const url = b.dataset.file, name = b.dataset.name;
+    try {
+      const blob = await (await fetch(url)).blob();
+      const file = new File([blob], name, {type: 'image/jpeg'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) {
+        await navigator.share({files: [file], title: 'عُلا التميّز — مجلس الضيافة'});
+        return;
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      window.open(url, '_blank');
+    }
+  }));
+
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
   document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
     lbImg.src = s.dataset.full; lbImg.alt = s.querySelector('img').alt; lb.classList.add('open');
