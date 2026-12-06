@@ -51,13 +51,16 @@
   .gallery{max-width:1180px;margin:auto;padding:24px 28px 80px;display:grid;gap:44px}
   .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(42,36,48,.07)}
   .shot{position:relative;cursor:zoom-in;overflow:hidden;background:#e9e3da}
-  .shot img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .shot img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .shot:hover img{transform:scale(1.025)}
   .badge{position:absolute;top:18px;right:18px;background:rgba(43,33,64,.78);backdrop-filter:blur(6px);color:#fff;font-size:12px;padding:6px 14px;border-radius:30px;letter-spacing:.5px}
   .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 30px;flex-wrap:wrap}
   .meta h2{font-size:21px;color:var(--plum);font-weight:700}
   .meta p{color:var(--muted);font-size:14px}
   .meta .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .tag-new{display:inline-block;background:#b08d57;color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:30px;margin-bottom:8px}
+  .sec-title{text-align:center;color:var(--plum);font-size:clamp(22px,3.6vw,30px);font-weight:700;margin:6px 0 -14px}
+  .sec-title small{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:6px}
 
   /* lightbox */
   .lb{position:fixed;inset:0;background:rgba(22,17,30,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
@@ -118,7 +121,7 @@
     <img src="assets/logo.webp" alt="عُلا">
     <div class="w-line"></div>
     <div class="w-hi">مرحباً <span>أم بدر</span></div>
-    <p class="w-sub">جهّزنا لكِ لقطات جديدة للمدخل وطاولة الطعام</p>
+    <p class="w-sub">جهّزنا لكِ اقتراح جديد لتعديل المدخل</p>
     <button class="w-btn" id="wGo" type="button">استعرضي الصور</button>
   </div>
 </div>
@@ -169,6 +172,50 @@
 </section>
 
 <main class="gallery" id="gallery">
+
+  <h2 class="sec-title">تعديل المدخل — اقتراح جديد<small>تصميم نيوكلاسيك جديد للمدخل</small></h2>
+
+  <article class="card reveal">
+    <div class="shot" data-full="images/foyer-new-mirror.jpg">
+      <img src="images/foyer-new-mirror-preview.jpg" alt="تعديل المدخل — من جهة المرايا" loading="lazy" width="1600" height="1067">
+      <span class="badge">3000 × 2000</span>
+    </div>
+    <div class="meta">
+      <div>
+        <span class="tag-new">اقتراح جديد</span>
+        <h2>تعديل المدخل — من جهة المرايا</h2>
+        <p>كنسول ومرايا أنتيك مع ثريا كريستال ولوحة على جدار الترافرتين</p>
+      </div>
+      <div class="btns">
+        <button class="btn btn-solid save" type="button" data-file="images/foyer-new-mirror.jpg" data-name="Ola-Foyer-New-Mirror.jpg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          حفظ في الاستوديو
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <div class="shot" data-full="images/foyer-new-door.jpg">
+      <img src="images/foyer-new-door-preview.jpg" alt="تعديل المدخل — من جهة الباب" loading="lazy" width="1600" height="1067">
+      <span class="badge">3000 × 2000</span>
+    </div>
+    <div class="meta">
+      <div>
+        <span class="tag-new">اقتراح جديد</span>
+        <h2>تعديل المدخل — من جهة الباب</h2>
+        <p>باب ضرفتين بنقش خشب شمسي وإطلالة حديقة من الزجاج الجانبي</p>
+      </div>
+      <div class="btns">
+        <button class="btn btn-solid save" type="button" data-file="images/foyer-new-door.jpg" data-name="Ola-Foyer-New-Door.jpg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+          حفظ في الاستوديو
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <h2 class="sec-title">اللقطات السابقة</h2>
 
   <article class="card reveal">
     <div class="shot" data-full="images/majlis-daylight.jpg">
