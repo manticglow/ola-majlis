@@ -53,6 +53,7 @@
   .shot{position:relative;cursor:zoom-in;overflow:hidden;background:#e9e3da}
   .shot img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
   .shot:hover img{transform:scale(1.025)}
+  .shot.plan img{aspect-ratio:1700/2406;object-fit:contain;background:#fff}
   .badge{position:absolute;top:18px;right:18px;background:rgba(43,33,64,.78);backdrop-filter:blur(6px);color:#fff;font-size:12px;padding:6px 14px;border-radius:30px;letter-spacing:.5px}
   .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 30px;flex-wrap:wrap}
   .meta h2{font-size:21px;color:var(--plum);font-weight:700}
@@ -302,7 +303,7 @@
   <h2 class="sec-title">مخططات البيت كامل<small>المخطط الملوّن بالخامات ومخطط الحوش</small></h2>
 
   <article class="card reveal">
-    <div class="shot" data-full="images/plan-rendered.jpg">
+    <div class="shot plan" data-full="images/plan-rendered.jpg">
       <img src="images/plan-rendered.jpg" alt="المخطط الملوّن بالخامات" loading="lazy" width="1700" height="2406">
       <span class="badge">A3</span>
     </div>
@@ -326,7 +327,7 @@
   </article>
 
   <article class="card reveal">
-    <div class="shot" data-full="images/plan-yard.jpg">
+    <div class="shot plan" data-full="images/plan-yard.jpg">
       <img src="images/plan-yard.jpg" alt="مخطط الحوش" loading="lazy" width="1700" height="2406">
       <span class="badge">A3</span>
     </div>
