@@ -376,18 +376,19 @@ function buildFloor(key) {
   // doors: leaf drawn open as on the plan + frame
   S.doors = new THREE.Group(); grp.add(S.doors);
   for (const dr of M.doors || []) {
-    const [hx, hz] = P(dr.h[0], dr.h[1]), [ox, oz] = P(dr.o[0], dr.o[1]), [cx, cz] = P(dr.c[0], dr.c[1]);
+    const [hx, hz] = P(...(dr.lh || dr.h)), [ox, oz] = P(...(dr.lo || dr.o));
     const L = Math.hypot(ox - hx, oz - hz), ang = Math.atan2(-(oz - hz), ox - hx);
     const leaf = new THREE.Group(); leaf.position.set(hx, 0, hz); leaf.rotation.y = ang;
-    const pnl = new THREE.Mesh(new THREE.BoxGeometry(L - 0.02, DOOR_H - 0.03, 0.04), doorMat); pnl.position.set(L / 2, (DOOR_H - 0.03) / 2 + 0.01, 0); pnl.castShadow = pnl.receiveShadow = true; leaf.add(pnl);
+    const pnl = new THREE.Mesh(new THREE.BoxGeometry(L - 0.03, DOOR_H - 0.04, 0.04), doorMat); pnl.position.set(L / 2, (DOOR_H - 0.04) / 2 + 0.01, 0.02 * Math.sign(1)); pnl.castShadow = pnl.receiveShadow = true; leaf.add(pnl);
     for (const s of [-1, 1]) { const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 8), mat('#c9a46a', { metalness: 0.7, roughness: 0.3 }));
-      hd.rotation.z = Math.PI / 2; hd.position.set(L - 0.09, 1.02, s * 0.04); leaf.add(hd); }
+      hd.rotation.z = Math.PI / 2; hd.position.set(L - 0.09, 1.02, 0.02 + s * 0.04); leaf.add(hd); }
     S.doors.add(leaf);
-    // frame posts at hinge and at the closed end, plus head
-    const cang = Math.atan2(-(cz - hz), cx - hx), CL = Math.hypot(cx - hx, cz - hz);
-    const fr = new THREE.Group(); fr.position.set(hx, 0, hz); fr.rotation.y = cang;
-    for (const x of [0, CL]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, DOOR_H, 0.16), doorFrameMat); p.position.set(x, DOOR_H / 2, 0); p.castShadow = true; fr.add(p); }
-    const top = new THREE.Mesh(new THREE.BoxGeometry(CL + 0.05, 0.05, 0.16), doorFrameMat); top.position.set(CL / 2, DOOR_H + 0.025, 0); fr.add(top);
+    // frame (حلق) inside the wall opening, centred in the wall thickness
+    const [fx, fz] = P(...(dr.fh || dr.h)), [cx, cz] = P(...(dr.fc || dr.c)), T = (dr.th || 0.2) + 0.02;
+    const cang = Math.atan2(-(cz - fz), cx - fx), CL = Math.hypot(cx - fx, cz - fz);
+    const fr = new THREE.Group(); fr.position.set(fx, 0, fz); fr.rotation.y = cang;
+    for (const x of dr.pair ? [0.025] : [0.025, CL - 0.025]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, DOOR_H, T), doorFrameMat); p.position.set(x, DOOR_H / 2, 0); p.castShadow = true; fr.add(p); }
+    const top = new THREE.Mesh(new THREE.BoxGeometry(CL, 0.05, T), doorFrameMat); top.position.set(CL / 2, DOOR_H + 0.025, 0); fr.add(top);
     S.doors.add(fr);
   }
   // furniture
